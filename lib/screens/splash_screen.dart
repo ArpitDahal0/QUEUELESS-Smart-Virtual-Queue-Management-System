@@ -84,88 +84,96 @@ class _SplashScreenState extends State<SplashScreen>
             // Corner radius: 55 makes a circle, 28 makes a rounded square
             double cornerRadius = 55 - 27 * morphP;
 
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // ---------- LOGO SYMBOL ----------
-                SizedBox(
-                  width: 110,
-                  height: 110,
-                  child: Center(
-                    child: Container(
-                      width: boxSize,
-                      height: boxSize,
-                      decoration: BoxDecoration(
-                        color: AppColors.navy,
-                        borderRadius: BorderRadius.circular(cornerRadius),
-                      ),
-                      // Stack puts the ring and the ticket on top of each other
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          // The blue ring (draws up to 75%)
-                          SizedBox(
-                            width: 78,
-                            height: 78,
-                            child: CircularProgressIndicator(
-                              value: ringP * 0.75,
-                              strokeWidth: 6,
-                              color: AppColors.primaryBlue,
-                              backgroundColor: Colors.transparent,
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 164,
+                    height: 164,
+                    decoration: BoxDecoration(
+                      color: AppColors.lightBlue,
+                      borderRadius: BorderRadius.circular(44),
+                    ),
+                    child: Center(
+                      child: SizedBox(
+                        width: 110,
+                        height: 110,
+                        child: Center(
+                          child: Container(
+                            width: boxSize,
+                            height: boxSize,
+                            decoration: BoxDecoration(
+                              color: AppColors.navy,
+                              borderRadius: BorderRadius.circular(cornerRadius),
+                            ),
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                SizedBox(
+                                  width: 78,
+                                  height: 78,
+                                  child: CircularProgressIndicator(
+                                    value: ringP * 0.75,
+                                    strokeWidth: 6,
+                                    color: AppColors.primaryBlue,
+                                    backgroundColor: Colors.transparent,
+                                  ),
+                                ),
+                                CustomPaint(
+                                  size: const Size(44, 30),
+                                  painter: TicketPainter(progress: ticketP),
+                                ),
+                              ],
                             ),
                           ),
-                          // The ticket drawn with shapes
-                          CustomPaint(
-                            size: const Size(44, 30),
-                            painter: TicketPainter(progress: ticketP),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-
-                const SizedBox(height: 20),
-
-                // ---------- THIN GEOMETRIC LINE ----------
-                Opacity(
-                  opacity: lineFade.clamp(0.0, 1.0),
-                  child: Container(
-                    width: 200 * lineP,
+                  const SizedBox(height: 30),
+                  SizedBox(
+                    width: 208,
                     height: 2,
-                    color: AppColors.primaryBlue,
-                  ),
-                ),
-
-                const SizedBox(height: 14),
-
-                // ---------- APP NAME ----------
-                // ClipRect + Align(widthFactor) reveals the text
-                // from the centre outwards
-                ClipRect(
-                  child: Align(
-                    alignment: Alignment.center,
-                    widthFactor: wordP,
-                    child: Text(
-                      'QUEUELESS',
-                      style: Theme.of(context).textTheme.headlineLarge,
+                    child: Opacity(
+                      opacity: lineFade.clamp(0.0, 1.0),
+                      child: Center(
+                        child: Container(
+                          width: 200 * lineP,
+                          height: 2,
+                          color: AppColors.primaryBlue,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-
-                const SizedBox(height: 10),
-
-                // ---------- TAGLINE ----------
-                Opacity(
-                  opacity: taglineP.clamp(0.0, 1.0),
-                  child: Text(
-                    'Smart Virtual Queue Management System',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(color: AppColors.primaryBlue),
+                  const SizedBox(height: 16),
+                  ClipRect(
+                    child: Align(
+                      alignment: Alignment.center,
+                      widthFactor: wordP,
+                      child: Text(
+                        'QUEUELESS',
+                        style: Theme.of(context).textTheme.headlineLarge,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 10),
+                  Opacity(
+                    opacity: taglineP.clamp(0.0, 1.0),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 320),
+                      child: Text(
+                        'Smart Virtual Queue Management System',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: AppColors.primaryBlue),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             );
           },
         ),
