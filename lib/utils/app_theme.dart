@@ -5,7 +5,7 @@ import 'app_colors.dart';
 class AppTheme {
   static final ThemeData light = ThemeData(
     useMaterial3: true,
-    fontFamily: 'Inter',
+    fontFamily: 'Poppins',
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.primaryBlue,
