@@ -10,76 +10,86 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Center(
-          // Scroll view so small phones do not overflow
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
             child: ConstrainedBox(
-              // Limit the width on big screens
               constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const AppLogo(),
-                  const SizedBox(height: 52),
-
-                  // Blue rounded box with a ticket icon
-                  Center(
-                    child: Container(
-                      width: 104,
-                      height: 104,
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 28,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(28),
+                  border: Border.all(color: const Color(0xFFE5EAF2)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const AppLogo(),
+                    const SizedBox(height: 40),
+                    Container(
+                      width: 116,
+                      height: 116,
                       decoration: BoxDecoration(
                         color: AppColors.lightBlue,
-                        borderRadius: BorderRadius.circular(28),
+                        borderRadius: BorderRadius.circular(32),
                       ),
-                      child: const Icon(
-                        Icons.confirmation_number_outlined,
-                        size: 52,
-                        color: AppColors.primaryBlue,
+                      child: Center(
+                        child: Container(
+                          width: 80,
+                          height: 80,
+                          decoration: BoxDecoration(
+                            color: AppColors.white,
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+                          child: const Icon(
+                            Icons.confirmation_number_outlined,
+                            size: 42,
+                            color: AppColors.primaryBlue,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 34),
-
-                  Text(
-                    'Skip the line.\nSave your time.',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.displaySmall,
-                  ),
-                  const SizedBox(height: 16),
-
-                  Text(
-                    'Join a virtual queue from wherever you are and spend less time waiting.',
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyLarge
-                        ?.copyWith(height: 1.55),
-                  ),
-                  const SizedBox(height: 34),
-
-                  PrimaryButton(
-                    label: 'Login',
-                    onPressed: () {
-                      Navigator.pushNamed(context, AppRoutes.login);
-                    },
-                  ),
-                  const SizedBox(height: 14),
-
-                  SecondaryButton(
-                    label: 'Create Account',
-                    onPressed: () {
-                      Navigator.pushNamed(context, AppRoutes.signup);
-                    },
-                  ),
-                  const SizedBox(height: 30),
-
-                  Center(
-                    child: Text(
+                    const SizedBox(height: 32),
+                    Text(
+                      'Skip the line.\nSave your time.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Join a virtual queue from wherever you are and spend less time waiting.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(height: 1.55),
+                    ),
+                    const SizedBox(height: 32),
+                    PrimaryButton(
+                      label: 'Login',
+                      onPressed: () {
+                        Navigator.pushNamed(context, AppRoutes.login);
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    SecondaryButton(
+                      label: 'Create Account',
+                      onPressed: () {
+                        Navigator.pushNamed(context, AppRoutes.signup);
+                      },
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
                       'QUEUELESS · Your time matters',
                       style: Theme.of(context).textTheme.labelSmall,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
