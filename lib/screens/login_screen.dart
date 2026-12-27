@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../utils/app_colors.dart';
 import '../utils/app_routes.dart';
@@ -62,7 +62,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     obscureText: _hidePassword,
                     textInputAction: TextInputAction.done,
                     suffixIcon: IconButton(
-                      tooltip: _hidePassword ? 'Show password' : 'Hide password',
+                      tooltip: _hidePassword
+                          ? 'Show password'
+                          : 'Hide password',
                       onPressed: () {
                         // setState refreshes the screen after the change
                         setState(() {

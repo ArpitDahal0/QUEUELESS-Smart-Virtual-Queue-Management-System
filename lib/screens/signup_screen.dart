@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../utils/app_colors.dart';
 import '../utils/app_routes.dart';
@@ -77,7 +77,9 @@ class _SignupScreenState extends State<SignupScreen> {
                     obscureText: _hidePassword,
                     textInputAction: TextInputAction.next,
                     suffixIcon: IconButton(
-                      tooltip: _hidePassword ? 'Show password' : 'Hide password',
+                      tooltip: _hidePassword
+                          ? 'Show password'
+                          : 'Hide password',
                       onPressed: () {
                         setState(() {
                           _hidePassword = !_hidePassword;
@@ -99,8 +101,9 @@ class _SignupScreenState extends State<SignupScreen> {
                     obscureText: _hideConfirmPassword,
                     textInputAction: TextInputAction.done,
                     suffixIcon: IconButton(
-                      tooltip:
-                          _hideConfirmPassword ? 'Show password' : 'Hide password',
+                      tooltip: _hideConfirmPassword
+                          ? 'Show password'
+                          : 'Hide password',
                       onPressed: () {
                         setState(() {
                           _hideConfirmPassword = !_hideConfirmPassword;
