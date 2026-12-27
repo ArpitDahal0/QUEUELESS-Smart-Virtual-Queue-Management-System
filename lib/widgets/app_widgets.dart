@@ -49,11 +49,8 @@ class AppLogo extends StatelessWidget {
         const SizedBox(width: 12),
         Text(
           'QUEUELESS',
-          style: TextStyle(
-            color: AppColors.navy,
-            fontSize: textSize,
-            fontWeight: FontWeight.w800,
-          ),
+          style: Theme.of(context).textTheme.headlineLarge
+              ?.copyWith(fontSize: textSize, letterSpacing: 0),
         ),
       ],
     );
@@ -86,10 +83,7 @@ class PrimaryButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
-        child: Text(
-          label,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
+        child: Text(label, style: Theme.of(context).textTheme.labelLarge),
       ),
     );
   }
@@ -121,10 +115,7 @@ class SecondaryButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
-        child: Text(
-          label,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
+        child: Text(label, style: Theme.of(context).textTheme.labelLarge),
       ),
     );
   }
@@ -173,24 +164,13 @@ class AppTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: AppColors.navy,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        Text(label, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 8),
         TextField(
           obscureText: obscureText,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: const TextStyle(color: Color(0xFF98A2B3)),
-            suffixIcon: suffixIcon,
-          ),
+          decoration: InputDecoration(hintText: hint, suffixIcon: suffixIcon),
         ),
       ],
     );
@@ -216,19 +196,12 @@ class LinkText extends StatelessWidget {
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(
-            '$prefix ',
-            style: const TextStyle(color: Color(0xFF667085), fontSize: 14),
-          ),
+          Text('$prefix ', style: Theme.of(context).textTheme.bodyMedium),
           InkWell(
             onTap: onTap,
             child: Text(
               linkLabel,
-              style: const TextStyle(
-                color: AppColors.primaryBlue,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
+              style: Theme.of(context).textTheme.labelMedium,
             ),
           ),
         ],

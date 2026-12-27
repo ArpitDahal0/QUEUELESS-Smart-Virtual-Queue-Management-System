@@ -30,19 +30,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   const BackButtonRow(),
                   const SizedBox(height: 30),
 
-                  const Text(
+                  Text(
                     'Welcome back',
-                    style: TextStyle(
-                      color: AppColors.navy,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 10),
 
-                  const Text(
+                  Text(
                     'Log in to continue to QUEUELESS.',
-                    style: TextStyle(color: Color(0xFF667085), fontSize: 16),
+                    style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 30),
 
@@ -79,16 +75,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
 
-                  const Align(
+                  Align(
                     alignment: Alignment.centerRight,
                     child: Padding(
                       padding: EdgeInsets.only(top: 8),
                       child: Text(
                         'Forgot Password?',
-                        style: TextStyle(
-                          color: AppColors.primaryBlue,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: Theme.of(context).textTheme.labelMedium,
                       ),
                     ),
                   ),
@@ -119,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: AppColors.lightBlue,
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Row(
+                    child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(
@@ -131,11 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Expanded(
                           child: Text(
                             'QUEUELESS helps you join virtual queues and save time waiting in line.',
-                            style: TextStyle(
-                              color: AppColors.navy,
-                              height: 1.45,
-                              fontSize: 13,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),
                       ],

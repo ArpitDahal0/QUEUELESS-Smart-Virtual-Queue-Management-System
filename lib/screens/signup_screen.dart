@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../utils/app_colors.dart';
 import '../utils/app_routes.dart';
 import '../widgets/app_widgets.dart';
 
@@ -31,19 +30,15 @@ class _SignupScreenState extends State<SignupScreen> {
                   const BackButtonRow(),
                   const SizedBox(height: 24),
 
-                  const Text(
+                  Text(
                     'Create account',
-                    style: TextStyle(
-                      color: AppColors.navy,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 8),
 
-                  const Text(
+                  Text(
                     'Get started',
-                    style: TextStyle(color: Color(0xFF667085), fontSize: 16),
+                    style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 28),
 

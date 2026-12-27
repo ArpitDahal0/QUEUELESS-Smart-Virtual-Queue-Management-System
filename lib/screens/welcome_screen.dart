@@ -42,26 +42,18 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 34),
 
-                  const Text(
+                  Text(
                     'Skip the line.\nSave your time.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.navy,
-                      fontSize: 34,
-                      height: 1.18,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.displaySmall,
                   ),
                   const SizedBox(height: 16),
 
-                  const Text(
+                  Text(
                     'Join a virtual queue from wherever you are and spend less time waiting.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Color(0xFF667085),
-                      fontSize: 16,
-                      height: 1.55,
-                    ),
+                    style: Theme.of(context).textTheme.bodyLarge
+                        ?.copyWith(height: 1.55),
                   ),
                   const SizedBox(height: 34),
 
@@ -81,10 +73,10 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 30),
 
-                  const Center(
+                  Center(
                     child: Text(
                       'QUEUELESS · Your time matters',
-                      style: TextStyle(color: Color(0xFF8995A7), fontSize: 12),
+                      style: Theme.of(context).textTheme.labelSmall,
                     ),
                   ),
                 ],

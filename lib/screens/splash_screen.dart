@@ -146,14 +146,9 @@ class _SplashScreenState extends State<SplashScreen>
                   child: Align(
                     alignment: Alignment.center,
                     widthFactor: wordP,
-                    child: const Text(
+                    child: Text(
                       'QUEUELESS',
-                      style: TextStyle(
-                        color: AppColors.navy,
-                        fontSize: 32,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.5,
-                      ),
+                      style: Theme.of(context).textTheme.headlineLarge,
                     ),
                   ),
                 ),
@@ -163,13 +158,11 @@ class _SplashScreenState extends State<SplashScreen>
                 // ---------- TAGLINE ----------
                 Opacity(
                   opacity: taglineP.clamp(0.0, 1.0),
-                  child: const Text(
+                  child: Text(
                     'Smart Virtual Queue Management System',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.primaryBlue,
-                      fontSize: 14,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: AppColors.primaryBlue),
                   ),
                 ),
               ],

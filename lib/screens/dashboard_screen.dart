@@ -21,13 +21,9 @@ class DashboardScreen extends StatelessWidget {
                   const AppLogo(),
                   const SizedBox(height: 42),
 
-                  const Text(
+                  Text(
                     'Welcome to QUEUELESS',
-                    style: TextStyle(
-                      color: AppColors.navy,
-                      fontSize: 26,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 8),
 
