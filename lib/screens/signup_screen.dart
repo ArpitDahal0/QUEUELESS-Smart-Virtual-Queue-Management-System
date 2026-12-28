@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../utils/app_colors.dart';
 import '../utils/app_routes.dart';
 import '../widgets/app_widgets.dart';
 
@@ -21,14 +22,16 @@ class _SignupScreenState extends State<SignupScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const BackButtonRow(),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 8),
+                  const Center(child: AppLogo(iconSize: 20, textSize: 18)),
+                  const SizedBox(height: 32),
 
                   Text(
                     'Create account',
@@ -37,89 +40,96 @@ class _SignupScreenState extends State<SignupScreen> {
                   const SizedBox(height: 8),
 
                   Text(
-                    'Get started',
+                    'Join QUEUELESS and spend less time waiting in line.',
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const SizedBox(height: 28),
 
-                  const AppTextField(
-                    label: 'Full Name',
-                    hint: 'Enter your full name',
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: 18),
-
-                  const AppTextField(
-                    label: 'Email Address',
-                    hint: 'you@example.com',
-                    keyboardType: TextInputType.emailAddress,
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: 18),
-
-                  const AppTextField(
-                    label: 'Phone Number',
-                    hint: 'Enter your phone number',
-                    keyboardType: TextInputType.phone,
-                    textInputAction: TextInputAction.next,
-                  ),
-                  const SizedBox(height: 18),
-
-                  // Password field
-                  AppTextField(
-                    label: 'Password',
-                    hint: 'Create a password',
-                    obscureText: _hidePassword,
-                    textInputAction: TextInputAction.next,
-                    suffixIcon: IconButton(
-                      tooltip: _hidePassword
-                          ? 'Show password'
-                          : 'Hide password',
-                      onPressed: () {
-                        setState(() {
-                          _hidePassword = !_hidePassword;
-                        });
-                      },
-                      icon: Icon(
-                        _hidePassword
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                      ),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: AppColors.lightBlue),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const AppTextField(
+                          label: 'Full Name',
+                          hint: 'Enter your full name',
+                          textInputAction: TextInputAction.next,
+                        ),
+                        const SizedBox(height: 18),
+                        const AppTextField(
+                          label: 'Email Address',
+                          hint: 'you@example.com',
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                        ),
+                        const SizedBox(height: 18),
+                        const AppTextField(
+                          label: 'Phone Number',
+                          hint: 'Enter your phone number',
+                          keyboardType: TextInputType.phone,
+                          textInputAction: TextInputAction.next,
+                        ),
+                        const SizedBox(height: 18),
+                        AppTextField(
+                          label: 'Password',
+                          hint: 'Create a password',
+                          obscureText: _hidePassword,
+                          textInputAction: TextInputAction.next,
+                          suffixIcon: IconButton(
+                            tooltip: _hidePassword
+                                ? 'Show password'
+                                : 'Hide password',
+                            onPressed: () {
+                              setState(() {
+                                _hidePassword = !_hidePassword;
+                              });
+                            },
+                            icon: Icon(
+                              _hidePassword
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        AppTextField(
+                          label: 'Confirm Password',
+                          hint: 'Re-enter your password',
+                          obscureText: _hideConfirmPassword,
+                          textInputAction: TextInputAction.done,
+                          suffixIcon: IconButton(
+                            tooltip: _hideConfirmPassword
+                                ? 'Show password'
+                                : 'Hide password',
+                            onPressed: () {
+                              setState(() {
+                                _hideConfirmPassword = !_hideConfirmPassword;
+                              });
+                            },
+                            icon: Icon(
+                              _hideConfirmPassword
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 26),
+                        PrimaryButton(
+                          label: 'Register',
+                          onPressed: () {
+                            Navigator.pushNamed(context, AppRoutes.dashboard);
+                          },
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 18),
-
-                  // Confirm password field
-                  AppTextField(
-                    label: 'Confirm Password',
-                    hint: 'Re-enter your password',
-                    obscureText: _hideConfirmPassword,
-                    textInputAction: TextInputAction.done,
-                    suffixIcon: IconButton(
-                      tooltip: _hideConfirmPassword
-                          ? 'Show password'
-                          : 'Hide password',
-                      onPressed: () {
-                        setState(() {
-                          _hideConfirmPassword = !_hideConfirmPassword;
-                        });
-                      },
-                      icon: Icon(
-                        _hideConfirmPassword
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 26),
-
-                  PrimaryButton(
-                    label: 'Register',
-                    onPressed: () {
-                      Navigator.pushNamed(context, AppRoutes.dashboard);
-                    },
-                  ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
 
                   LinkText(
                     prefix: 'Already have an account?',
