@@ -101,16 +101,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 alignment: Alignment.centerLeft,
                 child: AppLogo(iconSize: 24, textSize: 20),
               ),
-              const SizedBox(height: 28),
-              Text('Good Morning, Arpit!', style: textTheme.headlineMedium),
-              const SizedBox(height: 8),
-              Text(
-                'Here’s what’s happening with your queues today.',
-                style: textTheme.bodyLarge,
-              ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 24),
+              _buildWelcomeCard(context),
+              const SizedBox(height: 30),
               Text('Your Overview', style: textTheme.headlineSmall),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final columns = constraints.maxWidth >= 680
@@ -156,9 +151,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   );
                 },
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 30),
               Text('Available Services', style: textTheme.headlineSmall),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final columns = constraints.maxWidth >= 760
@@ -209,17 +204,63 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   );
                 },
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 30),
               Text('Current Queue', style: textTheme.headlineSmall),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               _buildCurrentQueueCard(context),
-              const SizedBox(height: 28),
+              const SizedBox(height: 30),
               Text('Recent Activity', style: textTheme.headlineSmall),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               _buildRecentActivityCard(context),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildWelcomeCard(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: _cardDecoration(color: AppColors.navy, borderColor: null),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Good Morning, Arpit!',
+                  style: textTheme.headlineSmall?.copyWith(
+                    color: AppColors.white,
+                    fontSize: 24,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Here’s what’s happening with your queues today.',
+                  style: textTheme.bodyMedium?.copyWith(color: Colors.white70),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: AppColors.primaryBlue,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Icon(
+              Icons.waving_hand_rounded,
+              color: AppColors.white,
+              size: 26,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -233,26 +274,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5EAF2)),
-      ),
+      constraints: const BoxConstraints(minHeight: 164),
+      padding: const EdgeInsets.all(18),
+      decoration: _cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
               color: AppColors.lightBlue,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(icon, color: AppColors.primaryBlue, size: 21),
+            child: Icon(icon, color: AppColors.primaryBlue, size: 23),
           ),
-          const SizedBox(height: 14),
-          Text(value, style: textTheme.headlineSmall),
+          const SizedBox(height: 16),
+          Text(value, style: textTheme.headlineMedium),
           const SizedBox(height: 4),
           Text(label, style: textTheme.bodyMedium),
         ],
@@ -266,22 +304,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
     required String title,
   }) {
     return Container(
+      constraints: const BoxConstraints(minHeight: 88),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5EAF2)),
-      ),
+      decoration: _cardDecoration(),
       child: Row(
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: 46,
+            height: 46,
             decoration: BoxDecoration(
               color: AppColors.lightBlue,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(icon, color: AppColors.primaryBlue, size: 22),
+            child: Icon(icon, color: AppColors.primaryBlue, size: 24),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -298,25 +333,33 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.navy,
-        borderRadius: BorderRadius.circular(20),
-      ),
+      decoration: _cardDecoration(color: AppColors.navy, borderColor: null),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.school_outlined,
-                color: AppColors.white,
-                size: 22,
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: AppColors.primaryBlue,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.school_outlined,
+                  color: AppColors.white,
+                  size: 23,
+                ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   'College Administration',
-                  style: textTheme.titleSmall?.copyWith(color: AppColors.white),
+                  style: textTheme.titleSmall?.copyWith(
+                    color: AppColors.white,
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ],
@@ -378,7 +421,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
         const SizedBox(height: 4),
         Text(
           value,
-          style: textTheme.titleSmall?.copyWith(color: AppColors.white),
+          style: textTheme.titleSmall?.copyWith(
+            color: AppColors.white,
+            fontSize: 17,
+          ),
         ),
       ],
     );
@@ -387,11 +433,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildRecentActivityCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5EAF2)),
-      ),
+      decoration: _cardDecoration(),
       child: Column(
         children: [
           _buildActivityItem(
@@ -426,17 +468,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
     required String detail,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 14),
+      padding: const EdgeInsets.symmetric(vertical: 16),
       child: Row(
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: 44,
+            height: 44,
             decoration: BoxDecoration(
               color: AppColors.lightBlue,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(icon, color: AppColors.primaryBlue, size: 21),
+            child: Icon(icon, color: AppColors.primaryBlue, size: 23),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -457,6 +499,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  BoxDecoration _cardDecoration({
+    Color color = AppColors.white,
+    Color? borderColor = const Color(0xFFE5EAF2),
+  }) {
+    return BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(18),
+      border: borderColor == null ? null : Border.all(color: borderColor),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x0D0B2A5B),
+          blurRadius: 18,
+          offset: Offset(0, 6),
+        ),
+      ],
     );
   }
 
