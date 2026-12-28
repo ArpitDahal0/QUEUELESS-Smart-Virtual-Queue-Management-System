@@ -87,37 +87,375 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget _buildHome(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+    final textTheme = Theme.of(context).textTheme;
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
+          constraints: const BoxConstraints(maxWidth: 840),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AppLogo(),
-              const SizedBox(height: 42),
-              Text(
-                'Welcome to QUEUELESS',
-                style: Theme.of(context).textTheme.headlineSmall,
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: AppLogo(iconSize: 24, textSize: 20),
               ),
+              const SizedBox(height: 28),
+              Text('Good Morning, Arpit!', style: textTheme.headlineMedium),
               const SizedBox(height: 8),
+              Text(
+                'Here’s what’s happening with your queues today.',
+                style: textTheme.bodyLarge,
+              ),
+              const SizedBox(height: 28),
+              Text('Your Overview', style: textTheme.headlineSmall),
+              const SizedBox(height: 14),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final columns = constraints.maxWidth >= 680
+                      ? 3
+                      : constraints.maxWidth >= 520
+                      ? 2
+                      : 1;
+                  final cardWidth =
+                      (constraints.maxWidth - (columns - 1) * 12) / columns;
+
+                  return Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      SizedBox(
+                        width: cardWidth,
+                        child: _buildStatCard(
+                          context,
+                          icon: Icons.confirmation_number_outlined,
+                          value: '12',
+                          label: 'Total Queues Joined',
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: _buildStatCard(
+                          context,
+                          icon: Icons.check_circle_outline_rounded,
+                          value: '9',
+                          label: 'Completed Queues',
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: _buildStatCard(
+                          context,
+                          icon: Icons.schedule_rounded,
+                          value: '15 min',
+                          label: 'Average Waiting Time',
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 28),
+              Text('Available Services', style: textTheme.headlineSmall),
+              const SizedBox(height: 14),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final columns = constraints.maxWidth >= 760
+                      ? 4
+                      : constraints.maxWidth >= 480
+                      ? 2
+                      : 1;
+                  final cardWidth =
+                      (constraints.maxWidth - (columns - 1) * 12) / columns;
+
+                  return Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      SizedBox(
+                        width: cardWidth,
+                        child: _buildServiceCard(
+                          context,
+                          icon: Icons.medical_services_outlined,
+                          title: 'Doctor Appointment',
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: _buildServiceCard(
+                          context,
+                          icon: Icons.school_outlined,
+                          title: 'College Administration',
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: _buildServiceCard(
+                          context,
+                          icon: Icons.account_balance_outlined,
+                          title: 'Bank Counter',
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: _buildServiceCard(
+                          context,
+                          icon: Icons.restaurant_outlined,
+                          title: 'Cafeteria',
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 28),
+              Text('Current Queue', style: textTheme.headlineSmall),
+              const SizedBox(height: 14),
+              _buildCurrentQueueCard(context),
+              const SizedBox(height: 28),
+              Text('Recent Activity', style: textTheme.headlineSmall),
+              const SizedBox(height: 14),
+              _buildRecentActivityCard(context),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStatCard(
+    BuildContext context, {
+    required IconData icon,
+    required String value,
+    required String label,
+  }) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE5EAF2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppColors.lightBlue,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: AppColors.primaryBlue, size: 21),
+          ),
+          const SizedBox(height: 14),
+          Text(value, style: textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          Text(label, style: textTheme.bodyMedium),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildServiceCard(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE5EAF2)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: AppColors.lightBlue,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: AppColors.primaryBlue, size: 22),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCurrentQueueCard(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppColors.navy,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.school_outlined,
+                color: AppColors.white,
+                size: 22,
+              ),
+              const SizedBox(width: 10),
               Expanded(
-                child: Center(
-                  child: Container(
-                    width: double.infinity,
-                    height: 250,
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: const Color(0xFFE5EAF2)),
-                    ),
-                  ),
+                child: Text(
+                  'College Administration',
+                  style: textTheme.titleSmall?.copyWith(color: AppColors.white),
                 ),
               ),
             ],
           ),
+          const SizedBox(height: 20),
+          Text(
+            'Queue Number',
+            style: textTheme.labelSmall?.copyWith(color: Colors.white70),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'A017',
+            style: textTheme.headlineMedium?.copyWith(
+              color: AppColors.white,
+              fontSize: 34,
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Divider(color: Colors.white24, height: 1),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: _buildQueueDetail(
+                  context,
+                  label: 'People Ahead',
+                  value: '4',
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _buildQueueDetail(
+                  context,
+                  label: 'Estimated Waiting Time',
+                  value: '12 minutes',
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQueueDetail(
+    BuildContext context, {
+    required String label,
+    required String value,
+  }) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: textTheme.labelSmall?.copyWith(color: Colors.white70),
         ),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          style: textTheme.titleSmall?.copyWith(color: AppColors.white),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRecentActivityCard(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE5EAF2)),
+      ),
+      child: Column(
+        children: [
+          _buildActivityItem(
+            context,
+            icon: Icons.medical_services_outlined,
+            title: 'Doctor Appointment',
+            detail: 'Queue D021 · Today, 9:15 AM',
+          ),
+          const Divider(height: 1, color: AppColors.lightBlue),
+          _buildActivityItem(
+            context,
+            icon: Icons.account_balance_outlined,
+            title: 'Bank Counter',
+            detail: 'Queue B008 · Yesterday, 2:40 PM',
+          ),
+          const Divider(height: 1, color: AppColors.lightBlue),
+          _buildActivityItem(
+            context,
+            icon: Icons.restaurant_outlined,
+            title: 'Cafeteria',
+            detail: 'Queue C004 · Dec 26, 12:05 PM',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActivityItem(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String detail,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      child: Row(
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: AppColors.lightBlue,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: AppColors.primaryBlue, size: 21),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 4),
+                Text(detail, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          const Icon(
+            Icons.check_circle_rounded,
+            color: AppColors.primaryBlue,
+            size: 20,
+          ),
+        ],
       ),
     );
   }
