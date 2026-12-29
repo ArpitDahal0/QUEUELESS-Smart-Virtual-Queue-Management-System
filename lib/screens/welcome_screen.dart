@@ -31,7 +31,15 @@ class WelcomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const AppLogo(),
+                    LayoutBuilder(
+                      builder: (context, constraints) {
+                        final isCompact = constraints.maxWidth < 280;
+                        return AppLogo(
+                          iconSize: isCompact ? 24 : 32,
+                          textSize: isCompact ? 18 : 22,
+                        );
+                      },
+                    ),
                     const SizedBox(height: 40),
                     Container(
                       width: 116,
