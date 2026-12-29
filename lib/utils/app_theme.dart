@@ -26,12 +26,12 @@ class AppTheme {
     fontWeight: FontWeight.w700,
   );
   static const TextStyle _subtitle = TextStyle(
-    color: Color(0xFF667085),
+    color: AppColors.textSecondary,
     fontSize: 16,
     fontWeight: FontWeight.w400,
   );
   static const TextStyle _body = TextStyle(
-    color: Color(0xFF667085),
+    color: AppColors.textSecondary,
     fontSize: 14,
     fontWeight: FontWeight.w400,
   );
@@ -56,7 +56,7 @@ class AppTheme {
     fontWeight: FontWeight.w600,
   );
   static const TextStyle _caption = TextStyle(
-    color: Color(0xFF8995A7),
+    color: AppColors.textCaption,
     fontSize: 12,
     fontWeight: FontWeight.w400,
   );
@@ -90,13 +90,13 @@ class AppTheme {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFD8E0EC)),
+        borderSide: const BorderSide(color: AppColors.fieldBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFD8E0EC)),
+        borderSide: const BorderSide(color: AppColors.fieldBorder),
       ),
-      hintStyle: _body.copyWith(color: const Color(0xFF98A2B3)),
+      hintStyle: _body.copyWith(color: AppColors.textHint),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: AppColors.primaryBlue, width: 1.5),

@@ -27,7 +27,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         type: BottomNavigationBarType.fixed,
         backgroundColor: AppColors.white,
         selectedItemColor: AppColors.primaryBlue,
-        unselectedItemColor: const Color(0xFF667085),
+        unselectedItemColor: AppColors.textSecondary,
         selectedLabelStyle: Theme.of(context).textTheme.labelSmall
             ?.copyWith(fontWeight: FontWeight.w600),
         unselectedLabelStyle: Theme.of(context).textTheme.labelSmall,
@@ -504,7 +504,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   BoxDecoration _cardDecoration({
     Color color = AppColors.white,
-    Color? borderColor = const Color(0xFFE5EAF2),
+    Color? borderColor = AppColors.cardBorder,
   }) {
     return BoxDecoration(
       color: color,
