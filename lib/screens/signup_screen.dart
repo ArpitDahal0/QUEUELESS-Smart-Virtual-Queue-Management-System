@@ -12,7 +12,6 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
-  // One variable for each password field
   bool _hidePassword = true;
   bool _hideConfirmPassword = true;
 

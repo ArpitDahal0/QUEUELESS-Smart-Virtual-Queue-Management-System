@@ -12,7 +12,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // true = password is hidden (dots), false = password is visible
   bool _hidePassword = true;
 
   @override

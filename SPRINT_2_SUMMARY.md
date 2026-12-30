@@ -3,7 +3,7 @@
 ## Completed Work
 
 1. Refactored application theme configuration.
-2. Integrated Poppins fonts.
+2. Integrated Open Sans fonts.
 3. Centralized reusable typography styles.
 4. Redesigned splash screen.
 5. Redesigned welcome screen.

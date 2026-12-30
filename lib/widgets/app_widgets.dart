@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../utils/app_colors.dart';
 
-// Logo: navy square with ring and ticket + QUEUELESS text
 class AppLogo extends StatelessWidget {
   final double iconSize;
   final double textSize;
@@ -14,7 +13,6 @@ class AppLogo extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Navy rounded square (matches the Figma logo)
         Container(
           width: iconSize * 1.6,
           height: iconSize * 1.6,
@@ -22,11 +20,9 @@ class AppLogo extends StatelessWidget {
             color: AppColors.navy,
             borderRadius: BorderRadius.circular(iconSize * 0.45),
           ),
-          // Stack puts the ring and the ticket on top of each other
           child: Stack(
             alignment: Alignment.center,
             children: [
-              // The blue ring (75% filled)
               SizedBox(
                 width: iconSize * 1.2,
                 height: iconSize * 1.2,
@@ -37,7 +33,6 @@ class AppLogo extends StatelessWidget {
                   backgroundColor: Colors.white24,
                 ),
               ),
-              // The ticket icon in the middle
               Icon(
                 Icons.confirmation_number_outlined,
                 size: iconSize * 0.6,
@@ -57,7 +52,6 @@ class AppLogo extends StatelessWidget {
   }
 }
 
-// Big blue button
 class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
@@ -89,7 +83,6 @@ class PrimaryButton extends StatelessWidget {
   }
 }
 
-// Button with a border and white background
 class SecondaryButton extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
@@ -121,7 +114,6 @@ class SecondaryButton extends StatelessWidget {
   }
 }
 
-// Back arrow at the top of a screen
 class BackButtonRow extends StatelessWidget {
   const BackButtonRow({super.key});
 
@@ -140,7 +132,6 @@ class BackButtonRow extends StatelessWidget {
   }
 }
 
-// Text field with a label above it
 class AppTextField extends StatelessWidget {
   final String label;
   final String hint;
@@ -177,7 +168,6 @@ class AppTextField extends StatelessWidget {
   }
 }
 
-// Text with a clickable blue part, e.g. "New to QUEUELESS? Create account"
 class LinkText extends StatelessWidget {
   final String prefix;
   final String linkLabel;

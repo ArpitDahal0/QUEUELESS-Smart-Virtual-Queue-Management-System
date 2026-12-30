@@ -76,7 +76,7 @@ class AppTheme {
 
   static final ThemeData light = ThemeData(
     useMaterial3: true,
-    fontFamily: 'Poppins',
+    fontFamily: 'Open Sans',
     textTheme: _textTheme,
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: ColorScheme.fromSeed(
